@@ -467,6 +467,71 @@
 }
 #suhyeon-tablet-portfolio .pad-options button {position:relative}
 #suhyeon-tablet-portfolio .skill-tags::before {content:"AI 활용 경험";color:var(--link);font-weight:700}
+#suhyeon-tablet-portfolio .speed-match {
+  position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;color:var(--navy);
+  & .speed-instruction {position:absolute;left:9.6%;top:17%;height:9%;width:71%;display:flex;align-items:center;background:var(--cream);font:600 3.45cqw/1 "BM JUA","BMJUAOTF","Cafe24 Ssurround",var(--sans);letter-spacing:-.022em}
+  & .routes {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  & button {position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;width:8.2%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:var(--navy);-webkit-tap-highlight-color:transparent}
+  & .again {top:21.5%;left:92.5%;width:7%}
+  & .again svg {width:60%;height:auto;transition:transform .25s}
+  & .again:hover svg {transform:rotate(-35deg)}
+  & button.socket {touch-action:none;cursor:grab;-webkit-touch-callout:none}
+  & .socket::before {content:"";width:1.35cqw;height:1.35cqw;border-radius:50%;background:var(--fill);border:.095cqw solid var(--edge);transition:scale .16s,box-shadow .16s}
+  & .socket:is(:focus-visible,:active,.near,[aria-pressed=true])::before {scale:1.6;box-shadow:0 0 0 .45cqw #1a3a5f26}
+  & .socket:disabled {pointer-events:none;opacity:1}
+  & .intro::before {animation:speedPulse 1.5s ease-in-out infinite}
+  & .guide {animation:speedDemo 3s ease-in-out infinite}
+  & .guide path {animation:speedPull 3s ease-in-out infinite}
+  & .guide line {transform-origin:718px 453px;animation:speedDash 3s ease-in-out infinite}
+  & .mark {transform-box:fill-box;transform-origin:center;animation:speedTick .8s both}
+  & .miss {animation:speedMiss 1s both}
+  & .temporary {animation:speedFade 1s both}
+  &.complete :is(.board,.socket) {visibility:hidden}
+}
+#suhyeon-tablet-portfolio img[data-art="pad-5"] {-webkit-user-drag:none;user-select:none;pointer-events:none}
+@media (hover:hover) {
+  #suhyeon-tablet-portfolio .speed-match .socket:enabled:hover::before {scale:1.5;box-shadow:0 0 0 .4cqw #1a3a5f26}
+}
+@keyframes speedPulse {50% {transform:scale(1.55);box-shadow:0 0 0 .5cqw #ffdb0038}}
+@keyframes speedDemo {0%,10%,76%,100%{opacity:0}22%,61%{opacity:1}}
+@keyframes speedPull {0%,27%{transform:translate(718px,453px)}60%,100%{transform:translate(886px,490px)}}
+@keyframes speedDash {0%,27%{transform:scale(0)}60%,100%{transform:scale(1)}}
+@keyframes speedTick {0%{transform:scale(.35)}26%{transform:scale(1.16)}45%,75%{transform:scale(1);opacity:1}100%{opacity:0}}
+@keyframes speedMiss {0%{transform:scale(.4)}20%{transform:scale(1.15)}30%,46%{transform:translateX(-6px)}38%,54%{transform:translateX(6px)}62%,78%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes speedFade {0%,78%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #suhyeon-tablet-portfolio .speed-match * ,
+  #suhyeon-tablet-portfolio .speed-match .socket::before {animation:none!important;transition:none!important}
+  #suhyeon-tablet-portfolio .speed-match .guide {display:none}
+}
+@container (max-width:500px) {
+  #suhyeon-tablet-portfolio .speed-match {
+    & .feedback > g > g {scale:1.55}
+    & .socket::before {width:1.85cqw;height:1.85cqw}
+    & button.socket {width:11%;height:10.9%}
+    & .again {width:10%}
+  }
+}
+#suhyeon-tablet-portfolio .speed-match .speed-perfect {
+  position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(ellipse 53% 34% at center,var(--cream) 46%,#f0e6dcef 62%,#f0e6dc00 100%);
+  font-family:"BM JUA","BMJUAOTF","Cafe24 Ssurround",var(--sans);color:var(--navy);
+  animation:perfectFade 2.25s ease both;
+  & strong {font:900 10.2cqw/1.1 "BM JUA","BMJUAOTF","Cafe24 Ssurround",var(--sans);letter-spacing:-.035em;animation:perfectPop .68s both}
+  & b {color:#eb6d66;font-weight:inherit}
+  & span {margin-top:1cqw;font-size:3.65cqw;font-weight:600;line-height:1.2;letter-spacing:-.022em;animation:perfectSub .34s .25s both}
+  & svg {position:absolute;width:100%;height:100%;inset:0;fill:currentColor}
+  & path {transform-origin:50% 50%;animation:perfectSpark .98s .14s both}
+  & path:nth-child(even) {fill:#eb6d66;animation-delay:.29s}
+  & path:nth-child(3n) {animation-delay:.43s}
+}
+@keyframes perfectFade {0%,100%{opacity:0}9%,88%{opacity:1}}
+@keyframes perfectPop {0%{transform:scale(.32)}44%{transform:scale(1.13)}68%{transform:scale(.95)}86%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes perfectSub {from{opacity:0;transform:translateY(.85cqw)}to{opacity:1;transform:none}}
+@keyframes perfectSpark {0%{opacity:0;transform:scale(.63)}42%{opacity:1;transform:scale(.94)}76%{opacity:1}100%{opacity:0;transform:scale(1.11)}}
+@media(prefers-reduced-motion:reduce){
+  #suhyeon-tablet-portfolio .speed-match .speed-perfect svg {display:none}
+}
 </style>
 <div class="site" id="sm-top">
   <header class="mast">
@@ -711,7 +776,7 @@
     {asset:'pad-2', name:'주제를 선택하는 메뉴 화면', message:'기본 정보, 생활 습관, 체형 특징, 달리기 속도를 누르면 각 화면으로 이동해요.', controls:['basic','habits','shape','speed','back','home']},
     {asset:'pad-3', name:'기본 정보와 견종 크기 비교', message:'기본 정보 화면 · 그레이하운드의 크기를 다른 견종과 비교해요.', controls:['back','home']},
     {asset:'pad-4', name:'체형 특징', message:'체형 특징 화면 · 그림에서 부위를 골라 알아보는 구성입니다.', controls:['back','home']},
-    {asset:'pad-5', name:'달리기 속도 짝 맞추기', message:'달리기 속도 화면 · 동물과 속도를 연결하는 활동의 예시예요.', controls:['back','home']},
+    {asset:'pad-5', name:'달리기 속도 짝 맞추기', message:'달리기 속도 화면 · 선을 연결해 속도를 맞혀보세요!', controls:['back','home']},
     {asset:'pad-3', name:'생활 습관', message:'생활 습관', controls:['back','home']}
   ];
   const state = {work:'bgt'};
@@ -970,6 +1035,179 @@
   }
   find('[data-pad-hotspot="start"]').style.backgroundImage = 'url(' + images['pad-1'] + ')';
 
+  function speedMatch(screen) {
+    const rows = [453,586,719,852,985];
+    const names = ['치타','그레이하운드','말','사람(선수)','일반 개'];
+    const speeds = [72,45,112,25,60];
+    const pairs = [2,0,4,1,3];
+    const inks = ['#ffdb00','#ef799c','#65bd61','#56bbe8','#b66aa7'];
+    const fills = ['#fae6bf','#f3cfca','#d7e2c7','#c6d9ec','#e4cee2'];
+    // Coordinates follow pad-5 at its native 1600 × 1200 size.
+    const curves = [
+      'C786 454 849 518 900 597 S1038 727 1140 719',
+      'C824 597 907 561 975 510 S1091 447 1140 453',
+      'C820 711 906 773 943 875 S1051 1017 1140 989',
+      'C826 882 915 839 962 756 S1072 572 1140 586',
+      'C790 1007 858 984 899 949 S1104 793 1140 855'
+    ];
+    const layer = document.createElement('div');
+    layer.className = 'speed-match';
+    screen.append(layer);
+    layer.innerHTML = `
+      <span class="speed-instruction">선을 연결해 속도를 맞혀보세요!</span>
+      <svg class="routes" viewBox="0 0 1600 1200" aria-hidden="true" fill="none" stroke-width="4.3">
+        <g class="board"><rect x="682" y="370" width="495" height="684" fill="var(--cream)"/>
+          <g class="fixed"></g><path class="live"/>
+          <g class="guide" stroke="#ffdb00">
+            <line x1="718" y1="453" x2="886" y2="490" stroke-dasharray="13 9"/>
+            <path d="M0 0 L13 51 23 38 35 59 46 53 34 32 52 30Z" fill="var(--navy)" stroke="var(--cream)" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g class="feedback"></g>
+      </svg>
+      <button class="again" type="button" aria-label="다시하기"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13a11 11 0 1 1 1 9M5 5v9h9"/></svg></button>`;
+    const get = s => layer.querySelector(s);
+    const fixed = get('.fixed'), live = get('.live'), feedback = get('.feedback');
+    const points = [];
+    let selected, drag, pending, count = 0;
+    function guide(on) {
+      points[0].button.classList.toggle('intro', on);
+      get('.guide').style.display = on ? '' : 'none';
+    }
+    function select(p) {
+      selected = p;
+      for (const pt of points) pt.button.setAttribute('aria-pressed', String(pt===p));
+    }
+    function clearMiss() {
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      pending.line.remove();
+      pending.mark.remove();
+      pending = null;
+    }
+    function celebrate() {
+      if (!layer.isConnected) return;
+      const message = document.createElement('div');
+      message.className = 'speed-perfect';
+      message.setAttribute('role','status');
+      message.innerHTML = `<strong>PERFECT<b>!</b></strong><span>모든 속도를 맞혔어요!</span>
+        <svg viewBox="0 0 1600 1200" aria-hidden="true">
+          <path d="M308 474q6 48 44 52-38 4-44 52-6-48-44-52 38-4 44-52"/>
+          <path d="M402 352q6 36 34 40-28 4-34 40-6-36-34-40 28-4 34-40"/>
+          <path d="M484 716q4 26 24 29-20 3-24 29-4-26-24-29 20-3 24-29"/>
+          <path d="M1290 565q6 48 44 52-38 4-44 52-6-48-44-52 38-4 44-52"/>
+          <path d="M1175 355q5 33 31 37-26 4-31 37-5-33-31-37 26-4 31-37"/>
+          <path d="M1114 729q4 24 24 27-20 3-24 27-4-24-24-27 20-3 24-27"/>
+        </svg>`;
+      layer.append(message);
+      setTimeout(()=>message.remove(),2250);
+    }
+    function match(a,b) {
+      const [left,right] = a.side ? [b,a] : [a,b];
+      const i = left.i, ok = pairs[i] === right.i;
+      select(null);
+      const line = live.cloneNode(false);
+      line.removeAttribute('class');
+      line.setAttribute('stroke',inks[i]);
+      line.setAttribute('d','M718 '+left.y+' '+(ok ? curves[i] : 'C875 '+left.y+' 983 '+right.y+' 1140 '+right.y));
+      fixed.append(line);
+      const mid = line.getPointAtLength(line.getTotalLength()/2);
+      const mark = document.createElementNS('http://www.w3.org/2000/svg','g');
+      mark.setAttribute('transform', 'translate('+mid.x+' '+mid.y+')');
+      mark.innerHTML = `<g class="mark ${ok?'':'miss'}"><circle r="34" fill="var(--cream)"/>
+        <path d="${ok?'M-20 0l14 14 27-31':'M-16 -16L16 16M-16 16L16 -16'}" stroke="${ok?'var(--navy)':'#eb6d66'}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+      feedback.append(mark);
+      if (!ok) {
+        line.classList.add('temporary');
+        pending = {line,mark,timer:setTimeout(clearMiss,1000)};
+        return;
+      }
+      const last = count === pairs.length - 1;
+      setTimeout(()=>{
+        mark.remove();
+        if (last) celebrate();
+      },800);
+      a.button.disabled = b.button.disabled = true;
+      if (++count===5) {
+        layer.classList.add('complete');
+        // Reveal the original finished artwork, including the exact line crossings.
+        layer.finishMotion = screen.querySelector('[data-pad-image]').animate(
+          [{opacity:1},{opacity:.91},{opacity:1}],{duration:reducedMotion.matches ? 0 : 540});
+      }
+    }
+    function tap(p) {
+      if (p.button.disabled) return;
+      guide(false);
+      clearMiss();
+      if (selected && selected.side !== p.side) match(selected,p);
+      else select(selected === p ? null : p);
+    }
+    function locate(e) {
+      const box = layer.getBoundingClientRect();
+      return {x:(e.clientX-box.left)*1600/box.width,y:(e.clientY-box.top)*1200/box.height};
+    }
+    function move(e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      const {p,start} = drag, {x,y} = locate(e);
+      if (!drag.moved && Math.hypot(x-start.x,y-start.y)<18) return;
+      drag.moved = true;
+      select(p);
+      const target = points.find(q=>q.side!==p.side && !q.button.disabled && Math.abs(x-q.x)<78 && Math.abs(y-q.y)<66.5);
+      drag.target = target;
+      points.forEach(q=>q.button.classList.toggle('near',q===target));
+      const end = target || {x,y}, cx=(p.x+end.x)/2;
+      live.setAttribute('stroke',p.side ? inks[target?.i ?? 0] : inks[p.i]);
+      live.setAttribute('d',`M${p.x} ${p.y} C${cx} ${p.y} ${cx} ${end.y} ${end.x} ${end.y}`);
+    }
+    function stop() {
+      drag = null;
+      live.removeAttribute('d');
+      points.forEach(q=>q.button.classList.remove('near'));
+    }
+    for (const side of [0,1]) rows.forEach((y,i)=>{
+      const button = document.createElement('button');
+      const x = side ? 1140 : 718;
+      const p = {button,x,y,side,i};
+      points.push(p);
+      button.type = 'button';
+      button.className = 'socket';
+      button.setAttribute('aria-label', (side ? speeds[i]+' km/h' : names[i])+' 연결점');
+      button.style.cssText = `left:${x/16}%;top:${y/12}%;--edge:${side?'var(--navy)':inks[i]};--fill:${side?'var(--navy)':fills[i]}`;
+      layer.append(button);
+      button.onpointerdown = e=>{
+        if (drag || !e.isPrimary || e.button!==0) return;
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);
+        guide(false);
+        clearMiss();
+        drag = {id:e.pointerId,p,start:locate(e)};
+      };
+      button.onpointermove = move;
+      button.onpointerup = e=>{
+        if (drag?.id!==e.pointerId) return;
+        move(e);
+        const {target,moved} = drag;
+        stop();
+        if (target) match(p,target);
+        else if (moved) select(null);
+        else tap(p);
+      };
+      button.onpointercancel = button.onlostpointercapture = e=>{
+        if (drag?.id===e.pointerId) {stop();select(null)}
+      };
+      button.onclick = e=>{if (e.detail===0 && !drag) tap(p)};
+    });
+    select(null);
+    guide(true);
+    get('.again').onclick = ()=>{
+      stop();
+      clearMiss();
+      layer.finishMotion?.cancel();
+      layer.remove();
+      speedMatch(screen);
+    };
+  }
+
   function setupPad() {
     let current = 0;
     const status = find('[data-pad-status]');
@@ -988,6 +1226,11 @@
       pageButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.padPage) === current)));
       status.textContent = page.message;
       showDetail(pageIndex);
+      const screen = find('[data-pad-screen]');
+      const previousMatch = screen.querySelector('.speed-match');
+      previousMatch?.finishMotion?.cancel();
+      previousMatch?.remove();
+      if (current === 4) speedMatch(screen);
       find('[data-pad-screen]').classList.toggle('start-screen', current === 0);
     }
 
